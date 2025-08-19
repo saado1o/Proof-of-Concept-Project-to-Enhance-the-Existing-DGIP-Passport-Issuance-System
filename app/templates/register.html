@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Register</h2>
+<form method="POST" action="{{ url_for('register') }}">
+    <label for="username">Username</label>
+    <input type="text" name="username" id="username" placeholder="Choose a username" required autofocus />
+    
+    <label for="email">Email</label>
+    <input type="email" name="email" id="email" placeholder="Your email address" required />
+    
+    <label for="password">Password</label>
+    <input type="password" name="password" id="password" placeholder="Create a password" required />
+    
+    <label for="role">Role</label>
+    <select name="role" id="role" required>
+        <option value="" disabled selected>Select your role</option>
+        <option value="applicant">Applicant</option>
+        <option value="vendor">Vendor</option>
+        <option value="admin">Admin</option>
+    </select>
+
+    <label for="cnic">CNIC (for applicants only)</label>
+    <input type="text" name="cnic" id="cnic" placeholder="CNIC number" />
+    
+    <label for="nicop">NICOP (for applicants only)</label>
+    <input type="text" name="nicop" id="nicop" placeholder="NICOP number" />
+    
+    <label for="crc">CRC (for applicants only)</label>
+    <input type="text" name="crc" id="crc" placeholder="CRC number" />
+    
+    <button type="submit">Register</button>
+</form>
+
+<p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+{% endblock %}

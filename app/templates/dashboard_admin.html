@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<h3>Registered Users</h3>
+<table>
+    <thead>
+        <tr><th>ID</th><th>Username</th><th>Role</th><th>Email</th></tr>
+    </thead>
+    <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.role }}</td>
+            <td>{{ user.email }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Passport Applications</h3>
+<table>
+    <thead>
+        <tr><th>ID</th><th>Applicant</th><th>Service</th><th>Status</th><th>Submitted By</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        {% for app in applications %}
+        <tr>
+            <td>{{ app.id }}</td>
+            <td>{{ app.applicant.username }}</td>
+            <td>{{ app.service_type }}</td>
+            <td>{{ app.status }}</td>
+            <td>{{ app.submitted_by.username if app.submitted_by else 'Unassigned' }}</td>
+            <td>
+                {% if app.status == 'Pending' %}
+                <form method="POST" style="display:inline">
+                    <input type="hidden" name="application_id" value="{{ app.id }}" />
+                    <button type="submit" name="action" value="approve">Approve</button>
+                    <button type="submit" name="action" value="reject">Reject</button>
+                </form>
+                {% else %}
+                No actions
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

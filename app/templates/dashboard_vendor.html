@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Vendor Dashboard</h2>
+
+<h3>Unassigned Applications</h3>
+<table>
+    <thead>
+        <tr><th>ID</th><th>Applicant</th><th>Service</th><th>Status</th><th>Created On</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+        {% for app in unassigned_apps %}
+        <tr>
+            <td>{{ app.id }}</td>
+            <td>{{ app.applicant.username }}</td>
+            <td>{{ app.service_type }}</td>
+            <td>{{ app.status }}</td>
+            <td>{{ app.created_at.strftime('%Y-%m-%d') }}</td>
+            <td>
+                <form method="POST" style="display:inline-block;">
+                    <input type="hidden" name="application_id" value="{{ app.id }}" />
+                    <button type="submit" name="action" value="assign">Assign to Me</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Applications Assigned to You</h3>
+<table>
+    <thead>
+        <tr><th>ID</th><th>Applicant</th><th>Service</th><th>Status</th><th>Created On</th></tr>
+    </thead>
+    <tbody>
+        {% for app in assigned_apps %}
+        <tr>
+            <td>{{ app.id }}</td>
+            <td>{{ app.applicant.username }}</td>
+            <td>{{ app.service_type }}</td>
+            <td>{{ app.status }}</td>
+            <td>{{ app.created_at.strftime('%Y-%m-%d') }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
